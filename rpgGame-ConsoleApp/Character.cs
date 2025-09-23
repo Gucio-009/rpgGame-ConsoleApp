@@ -4,7 +4,7 @@ namespace rpgGame_ConsoleApp
 {
     abstract class Character
     {
-        public string Name { get; }
+        public string Name { get; set; }
         public int MaxHp { get; }
         private int currentHp;
         public int CurrentHp
