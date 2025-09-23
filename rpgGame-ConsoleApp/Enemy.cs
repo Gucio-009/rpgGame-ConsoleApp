@@ -21,5 +21,11 @@ namespace rpgGame_ConsoleApp
         {
             character.CurrentHp -= rnd.Next(Damage - 8, Damage); 
         }
+
+        public Potion Drop()
+        {
+            Potion potion = new Potion("Potion", "For healing");
+            return potion;
+        }
     }
 }

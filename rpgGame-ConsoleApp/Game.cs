@@ -6,7 +6,7 @@ namespace rpgGame_ConsoleApp
     class Game
     {
         private static Player player;
-        private static new List<Enemy> enemyList;
+        private static new List<Enemy> enemyList; 
 
         public Game()
         {
@@ -34,6 +34,63 @@ namespace rpgGame_ConsoleApp
             Console.Clear();
             Console.ForegroundColor = ConsoleColor.White;
         }
+        private static void StartGame()
+        {
+            Console.Clear();
+            Console.WriteLine("=== Game is starting! ===");
+            Thread.Sleep(2000);
+            Console.Clear();
+            Console.WriteLine(player.ToString());
+
+            // Prosta pętla gry
+            foreach (var enemy in enemyList)
+            {
+                Console.WriteLine($"\nNowy wróg: {enemy.Name}");
+                Battle(enemy);
+
+                if (!player.IsAlive())
+                {
+                    Console.WriteLine("Przegrałeś grę!");
+                    return;
+                }
+            }
+
+            Console.WriteLine("Gratulacje! Pokonałeś wszystkich wrogów!");
+        }
+
+        private static void Battle(Enemy enemy)
+        {
+            while (enemy.CurrentHp > 0 && player.CurrentHp > 0)
+            {
+                if (enemy.IsAlive())
+                {
+                    enemy.TakeDamage(player);
+                }
+
+                switch (Console.ReadKey(true).Key)
+                {
+                    case ConsoleKey.A:
+                        player.TakeDamage(enemy);
+                        break;
+                    case ConsoleKey.H:
+                        player.Heal();
+                        break;
+                }
+
+                Console.Clear() ;
+
+                Console.WriteLine(player.ToString());
+                Console.WriteLine(enemy.ToString());
+            }
+
+            if (player.IsAlive())
+            {
+                Console.WriteLine($"Pokonałeś {enemy.Name}!");
+                player.AddItem(enemy.Drop());
+            }
+                
+        }
+
 
         public void MainMenu()
         {
@@ -69,59 +126,6 @@ namespace rpgGame_ConsoleApp
             }
         }
 
-        private static void StartGame()
-        {
-            Console.Clear();
-            Console.WriteLine("=== Gra startuje! ===");
-            Console.WriteLine(player.ToString());
-
-            // Prosta pętla gry
-            foreach (var enemy in enemyList)
-            {
-                Console.WriteLine($"\nNowy wróg: {enemy.Name}");
-                Battle(enemy);
-
-                if (player.CurrentHp <= 0)
-                {
-                    Console.WriteLine("Przegrałeś grę!");
-                    return;
-                }
-            }
-
-            Console.WriteLine("Gratulacje! Pokonałeś wszystkich wrogów!");
-        }
-
-        private static void Battle(Enemy enemy)
-        {
-            while (enemy.Health > 0 && player.Health > 0)
-            {
-                Console.WriteLine("\n1. Atakuj");
-                Console.WriteLine("2. Użyj mikstury");
-                string choice = Console.ReadLine();
-
-                if (choice == "1")
-                {
-                    enemy.TakeDamage(player);
-                }
-                else if (choice == "2")
-                {
-                    player.Heal();
-                }
-
-                if (enemy.Health > 0)
-                {
-                    player.TakeDamage(enemy);
-                }
-
-                Console.WriteLine(player.ToString());
-                Console.WriteLine(enemy.ToString());
-            }
-
-            if (player.Health > 0)
-                Console.WriteLine($"Pokonałeś {enemy.Name}!");
-        }
-        
-
         private static void ChangeName()
         {
             Console.Clear ();
@@ -133,14 +137,12 @@ namespace rpgGame_ConsoleApp
                 player.Name = input;
             }
         }
-
         private static void WriteYellow(string text)
         {
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine(text);
             Console.ForegroundColor = ConsoleColor.White;
         }
-
         private static void ChangeOption(int n)
         {
             Console.Clear();
@@ -155,7 +157,6 @@ namespace rpgGame_ConsoleApp
                     WriteYellow(array[i]);
             }
         }
-
         private static void Enter(int n)
         {
             switch (n)
